@@ -402,16 +402,18 @@ hr { border: 0; border-top: 1px solid currentColor; margin: 24px 0; }
 .home-map { padding: 0; }
 .home-map .partner-map { display: block; width: 100%; max-width: 1140px; margin: 0 auto; }
 /* WordPress tiles: white squares in an inset vignette frame. Global alone in the middle of
-   the first row, Coaching and Consulting large, then rows of three (the studio tile was removed
-   2026-10-10, so fifteen tiles fill them exactly). Each tile carries a visible caption. On hover the logo shrinks and the frame warms to orange. WordPress draws a
-   black 50% inset shadow under a 50% white overlay; one 25% shadow is the same grey. */
+   the first row, Coaching and Consulting large, then rows of three, so fifteen live tiles fill them
+   exactly (tests/test_site_data.py checks the count). Each tile carries a visible caption. A tile
+   whose site does not exist yet is a plain div: same frame and place, no hover. On hover a linked
+   tile's logo shrinks and the frame warms to orange. WordPress draws a black 50% inset shadow under
+   a 50% white overlay; one 25% shadow is the same grey. */
 .home-tiles { --tile-vignette: rgba(0, 0, 0, 0.25); display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-.home-tiles a {
+.home-tiles > * {
   grid-column: span 2; display: block;
   background: var(--color-white); box-shadow: inset 0 0 46px 37px var(--tile-vignette);
 }
-.home-tiles a:nth-child(2), .home-tiles a:nth-child(3) { grid-column: span 3; }
-.home-tiles a:first-child { grid-column: 3 / span 2; }
+.home-tiles > :nth-child(2), .home-tiles > :nth-child(3) { grid-column: span 3; }
+.home-tiles > :first-child { grid-column: 3 / span 2; }
 .home-tiles img { display: block; width: 100%; aspect-ratio: 1; padding: 30px; object-fit: contain; }
 .home-tiles .tile-caption { display: block; margin-top: 8px; color: var(--color-text); padding: 0 8px 16px; text-align: center; }
 .home-tiles a:focus-visible { outline-offset: -2px; }
@@ -424,10 +426,10 @@ hr { border: 0; border-top: 1px solid currentColor; margin: 24px 0; }
 }
 @media (max-width: 767px) {
   .home-tiles { grid-template-columns: repeat(2, 1fr); }
-  .home-tiles a, .home-tiles a:nth-child(2), .home-tiles a:nth-child(3) {
+  .home-tiles > *, .home-tiles > :nth-child(2), .home-tiles > :nth-child(3) {
     grid-column: span 1; box-shadow: inset 0 0 22px 16px var(--tile-vignette);
   }
-  .home-tiles a:first-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 2px); }
+  .home-tiles > :first-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 2px); }
   .home-tiles img { padding: 14px; }
 }
 .home-contact { padding: 40px var(--gutter) 40px; background: var(--color-text); text-align: center; }
